@@ -1,0 +1,385 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title> Farmer Metal Gadgets</title>
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+
+    <!-- Favicons -->
+    <!--<link href="{% static 'assets/img/favicon.png' %}" rel="icon">-->
+    <link href="{% static 'assets/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+          rel="stylesheet">
+
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-size: 13px;
+            overflow: hidden; /* Prevents full-page scroll */
+        }
+
+        .form-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-height: 100vh;
+            overflow-y: auto;
+            padding: 1px;
+        }
+
+        .form-group, .card-body input, select {
+            margin-bottom: 1px;
+        }
+
+        .card, .card-body {
+            padding: 1px;
+            margin-bottom: 1px;
+            box-shadow: none;
+            border: 1px solid #ccc;
+        }
+
+        .col-md-2, .col-md-4, .col-md-6, .col-md-12 {
+            padding: 2px;
+        }
+
+        .table-responsive {
+            max-height: 200px;
+            overflow-y: auto;
+            font-size: 12px;
+        }
+
+        .totals-container {
+            font-size: 12px;
+            padding: 1px;
+        }
+
+        .btn {
+            padding: 2px 2px;
+            font-size: 14px;
+        }
+
+        .remove-row-btn {
+            font-size: 10px;
+        }
+
+        .row {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .table-container, .totals-container {
+            width: 48%;
+        }
+
+        .table-totals-container {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 3px;
+        }
+
+        .form-control-sm {
+            padding: 2px 1px;
+            font-size: 13px;
+        }
+
+        .card-body label {
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        .table-totals-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .table-container {
+            width: 70%;
+            min-width: 600px;
+        }
+
+        .table-responsive table {
+            width: 100%;
+            table-layout: auto;
+        }
+
+        .totals-container,
+        .card {
+            width: 100%;
+        }
+    </style>
+
+    <!-- Vendor CSS Files -->
+    <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+    <link href="{% static 'assets/vendor/aos/aos.css' %}" rel="stylesheet">
+    <link href="{% static 'assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+    <link href="{% static 'assets/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+    <!-- Main CSS File -->
+    <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+
+</head>
+<body class="blog-page">
+
+{% include 'index_menu.html' %}
+
+{% if success_msg %}
+<script>
+    alert("{{ success_msg|escapejs }}");
+</script>
+{% endif %}
+
+<form method="post" action="{% url 'booking_edit' booking_no=booking_no %}">
+    {% csrf_token %}
+    <p style="color:red;text-align:center;font-size:22px;font-weight:bold">{{msg}}</p>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <br/><br/><br/>
+                    <div class="card-title" style="text-align:center; font-size:20px;"><strong>Edit Booking</strong></div>
+                </div>
+                <div class="card-body">
+
+                    <div class="row d-flex align-items-center">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label>Booking No</label>
+                                <input type="text" id="booking_no" name="booking_no" placeholder="Booking No" required
+                                       value="{{ booking_no }}" readonly>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label>Place</label>
+                                <input type="text" id="place" name="place" placeholder="Place" required>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label>Mobile No</label>
+                                <input type="text" id="mobile_no" name="mobile_no" placeholder="Mobile No" required>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label>WhatsApp No</label>
+                                <input type="text" id="wa_no" name="wa_no" placeholder="WhatsApp No" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row d-flex align-items-center mt-3">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Follow Up Date</label>
+                                <input type="date" id="followup_date" name="followup_date" placeholder="Follow Up Date" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Followed Person Number</label>
+                                <input type="text" id="followed_person_no" name="followed_person_no" placeholder="Followed Person Number" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Status</label>
+                                <select id="status" name="status" class="form-control" required>
+                                    <option value="">-- Select --</option>
+                                    <option value="Yes">Yes</option>
+                                    <option value="No">No</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="card">
+
+                            <style>
+                                .table-totals-container {
+                                    display: flex;
+                                    gap: 1rem;
+                                    align-items: stretch;
+                                }
+
+                                .table-section {
+                                    flex: 1;
+                                    display: flex;
+                                    flex-direction: column;
+                                }
+
+                                .table-wrapper {
+                                    flex-grow: 1;
+                                    display: flex;
+                                    flex-direction: column;
+                                    background: #fff;
+                                }
+
+                                .table-wrapper table {
+                                    width: 100%;
+                                    margin-bottom: 0;
+                                }
+
+                                .btn-add-row {
+                                    margin-top: 8px;
+                                    align-self: start;
+                                }
+                            </style>
+
+                            <div class="card-body">
+
+                                <!-- Table Section -->
+                                <div class="table-section">
+                                    <div class="table-wrapper">
+                                        <div class="">
+                                            <table class="table table-striped table-hover w-100">
+                                                <thead>
+                                                    <tr>
+                                                        <th>SL. No</th>
+                                                        <th>Product</th>
+                                                        <th>Product Description</th>
+                                                        <th>Rate</th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="productTableBody"></tbody>
+                                                <tfoot>
+                                                    <tr>
+                                                        <td><strong>Totals</strong></td>
+                                                        <td></td>
+                                                        <td></td>
+                                                        <td><span id="totalRate">0.00</span></td>
+                                                        <td></td>
+                                                    </tr>
+                                                </tfoot>
+                                            </table>
+                                        </div>
+
+                                        <!-- Add Row Button -->
+                                        <button type="button" id="addRowBtn" class="btn btn-primary btn-sm btn-add-row">
+                                            Add Row
+                                        </button><br>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <button type="submit" id="submitButton" class="btn btn-success w-100">Update Booking</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script>
+    let existingProducts = {{ products|safe }};
+    let rowCount = 0;
+
+    function removeRow(button) {
+        const row = button.closest("tr");
+        row.remove();
+        updateSerialNumbers();
+        updateTotalRate();
+    }
+
+    function updateSerialNumbers() {
+        const rows = document.querySelectorAll('#productTableBody tr');
+        rows.forEach((row, index) => {
+            row.cells[0].textContent = index + 1;
+        });
+        rowCount = rows.length;
+    }
+
+    function updateTotalRate() {
+        let totalRate = 0;
+        document.querySelectorAll('input[name="rate[]"]').forEach(input => {
+            const val = parseFloat(input.value);
+            if (!isNaN(val)) totalRate += val;
+        });
+        document.getElementById('totalRate').textContent = totalRate.toFixed(2);
+    }
+
+    function addRow(product = '', description = '', rate = '') {
+        rowCount++;
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>${rowCount}</td>
+            <td><input type="text" name="product[]" class="form-control form-control-sm" placeholder="Product" value="${product}"></td>
+            <td><textarea name="product_description[]" class="form-control form-control-sm" placeholder="Product Description" rows="2" style="resize:none;">${description}</textarea></td>
+            <td><input type="number" step="0.01" name="rate[]" class="form-control form-control-sm" placeholder="Rate" value="${rate}"></td>
+            <td><button type="button" onclick="removeRow(this)" class="btn btn-sm btn-danger">❌</button></td>
+        `;
+        document.getElementById('productTableBody').appendChild(row);
+
+        row.querySelector('input[name="rate[]"]').addEventListener('input', updateTotalRate);
+        updateTotalRate();
+    }
+
+    document.getElementById('addRowBtn').addEventListener('click', () => addRow());
+
+    window.onload = function() {
+        if (existingProducts.length > 0) {
+            existingProducts.forEach(item => {
+                addRow(item.product, item.product_description, item.product_rates);
+            });
+        } else {
+            addRow();
+        }
+
+        // Prefill other inputs from context variables
+        document.getElementById('place').value = "{{ place|escapejs }}";
+        document.getElementById('mobile_no').value = "{{ mobile_no|escapejs }}";
+        document.getElementById('wa_no').value = "{{ wa_no|escapejs }}";
+        document.getElementById('followup_date').value = "{{ followup_date|default:'' }}";
+        document.getElementById('followed_person_no').value = "{{ followed_person_no|escapejs }}";
+        document.getElementById('status').value = "{{ status|escapejs }}";
+    };
+</script>
+
+<!-- Core JS Files -->
+<script src="{% static 'assets/js/core/jquery-3.7.1.min.js' %}"></script>
+<script src="{% static 'assets/js/core/popper.min.js' %}"></script>
+<script src="{% static 'assets/js/core/bootstrap.min.js' %}"></script>
+
+<!-- Vendor JS Files -->
+<script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'assets/vendor/php-email-form/validate.js' %}"></script>
+<script src="{% static 'assets/vendor/aos/aos.js' %}"></script>
+<script src="{% static 'assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+<script src="{% static 'assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
+<script src="{% static 'assets/vendor/purecounter/purecounter_vanilla.js' %}"></script>
+<script src="{% static 'assets/vendor/imagesloaded/imagesloaded.pkgd.min.js' %}"></script>
+<script src="{% static 'assets/vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+
+<!-- Main JS File -->
+<script src="{% static 'assets/js/main.js' %}"></script>
+
+</body>
+</html>
